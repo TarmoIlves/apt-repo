@@ -1,0 +1,199 @@
+name: Publish APT Repository
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_repo:
+        description: "Optional GitHub repo (owner/name) to sync (blank = all tracked_repos.txt)"
+        required: false
+        default: ""
+      tag:
+        description: "Optional release tag (blank = latest release)"
+        required: false
+        default: ""
+  repository_dispatch:
+    types: [publish-deb]
+  schedule:
+    - cron: "17 */6 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  publish-apt:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout main branch
+        uses: actions/checkout@v6
+        with:
+          path: src
+
+      - name: Checkout existing gh-pages branch (if present)
+        shell: bash
+        run: |
+          mkdir -p pages
+          if git ls-remote --exit-code --heads "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" gh-pages >/dev/null 2>&1; then
+            git clone --depth 1 --branch gh-pages "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" pages
+          else
+            cd pages
+            git init -b gh-pages
+            git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          fi
+
+      - name: Install APT repository build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y dpkg-dev apt-utils gnupg
+
+      - name: Download latest .deb packages from tracked GitHub Releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INPUT_REPO: ${{ inputs.source_repo || github.event.client_payload.source_repo || '' }}
+          INPUT_TAG: ${{ inputs.tag || github.event.client_payload.tag || '' }}
+        run: |
+          set -euo pipefail
+          mkdir -p downloaded_debs pages/pool/main
+
+          sync_repo() {
+            local repo="$1"
+            local tag="$2"
+            local tmpdir
+            tmpdir="$(mktemp -d)"
+            echo "Syncing .deb assets from ${repo} (${tag:-latest})..."
+            if [ -n "$tag" ]; then
+              gh release download "$tag" --repo "$repo" --pattern '*.deb' --dir "$tmpdir" || true
+            else
+              gh release download --repo "$repo" --pattern '*.deb' --dir "$tmpdir" || true
+            fi
+            shopt -s nullglob
+            for deb in "$tmpdir"/*.deb; do
+              pkg="$(dpkg-deb -f "$deb" Package)"
+              if [ -n "$pkg" ]; then
+                mkdir -p "pages/pool/main/${pkg}"
+                rm -f "pages/pool/main/${pkg}"/*.deb
+                cp -f "$deb" "pages/pool/main/${pkg}/"
+                echo "Staged $(basename "$deb") -> pool/main/${pkg}/"
+              fi
+            done
+            rm -rf "$tmpdir"
+          }
+
+          if [ -n "$INPUT_REPO" ]; then
+            sync_repo "$INPUT_REPO" "$INPUT_TAG"
+          else
+            while IFS= read -r line || [ -n "$line" ]; do
+              repo="$(echo "$line" | sed 's/#.*//' | xargs)"
+              [ -z "$repo" ] && continue
+              sync_repo "$repo" ""
+            done < src/tracked_repos.txt
+          fi
+
+      - name: Build and GPG-sign APT metadata
+        env:
+          APT_GPG_PRIVATE_KEY: ${{ secrets.APT_GPG_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+          export GNUPGHOME="$(mktemp -d)"
+          chmod 700 "$GNUPGHOME"
+          printf '%s\n' "$APT_GPG_PRIVATE_KEY" | gpg --batch --import
+          KEY_FPR="$(gpg --list-secret-keys --with-colons | awk -F: '/^fpr:/ {print $10; exit}')"
+          echo "Using signing key: $KEY_FPR"
+
+          cp -f src/public.gpg pages/public.gpg
+          touch pages/.nojekyll
+
+          cd pages
+          rm -rf dists
+          for arch in all amd64 arm64; do
+            mkdir -p "dists/stable/main/binary-${arch}"
+            dpkg-scanpackages --multiversion pool/main > "dists/stable/main/binary-${arch}/Packages"
+            gzip -9c "dists/stable/main/binary-${arch}/Packages" > "dists/stable/main/binary-${arch}/Packages.gz"
+          done
+
+          apt-ftparchive \
+            -o APT::FTPArchive::Release::Origin="TarmoIlves" \
+            -o APT::FTPArchive::Release::Label="TarmoIlves APT Repository" \
+            -o APT::FTPArchive::Release::Suite="stable" \
+            -o APT::FTPArchive::Release::Codename="stable" \
+            -o APT::FTPArchive::Release::Architectures="all amd64 arm64" \
+            -o APT::FTPArchive::Release::Components="main" \
+            -o APT::FTPArchive::Release::Description="Official Debian/Ubuntu/Mint packages by Tarmo Ilves" \
+            release dists/stable > dists/stable/Release
+
+          gpg --batch --yes --digest-algo SHA256 -u "$KEY_FPR" -abs -o dists/stable/Release.gpg dists/stable/Release
+          gpg --batch --yes --digest-algo SHA256 -u "$KEY_FPR" --clearsign -o dists/stable/InRelease dists/stable/Release
+
+          cat > index.html <<'HTML'
+          <!doctype html>
+          <html lang="en">
+          <head>
+            <meta charset="utf-8">
+            <title>TarmoIlves APT Repository</title>
+            <style>
+              body { font-family: system-ui, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; background: #001b33; color: #f0f4f8; line-height: 1.6; }
+              a { color: #00d7ff; }
+              pre { background: #001122; border: 1px solid #164e63; border-radius: 6px; padding: 14px; overflow-x: auto; }
+              code { font-family: ui-monospace, monospace; }
+            </style>
+          </head>
+          <body>
+            <h1>TarmoIlves APT Repository</h1>
+            <p>GPG-signed Debian / Ubuntu / Linux Mint APT repository for <strong>boinc-mon</strong> and related tools.</p>
+            <h2>Setup &amp; Install</h2>
+            <pre><code>sudo mkdir -p /etc/apt/keyrings
+          curl -fsSL https://tarmoilves.github.io/apt-repo/public.gpg | sudo gpg --dearmor -o /etc/apt/keyrings/tarmoilves-apt.gpg
+          sudo tee /etc/apt/sources.list.d/tarmoilves.sources &gt;/dev/null &lt;&lt;'EOF'
+          Types: deb
+          URIs: https://tarmoilves.github.io/apt-repo
+          Suites: stable
+          Components: main
+          Signed-By: /etc/apt/keyrings/tarmoilves-apt.gpg
+          EOF
+          sudo apt update
+          sudo apt install boinc-mon</code></pre>
+            <p>Source &amp; docs: <a href="https://github.com/TarmoIlves/apt-repo">github.com/TarmoIlves/apt-repo</a></p>
+          </body>
+          </html>
+          HTML
+
+          rm -rf "$GNUPGHOME"
+
+      - name: End-to-end APT signature & metadata verification
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory pages >/tmp/apt_http.log 2>&1 &
+          SRV_PID=$!
+          trap "kill $SRV_PID 2>/dev/null || true" EXIT
+          sleep 1
+
+          sudo mkdir -p /etc/apt/keyrings
+          gpg --dearmor -o /tmp/tarmoilves-test.gpg < pages/public.gpg
+          sudo cp /tmp/tarmoilves-test.gpg /etc/apt/keyrings/tarmoilves-apt-test.gpg
+          sudo tee /etc/apt/sources.list.d/tarmoilves-test.sources >/dev/null <<'EOF'
+          Types: deb
+          URIs: http://127.0.0.1:8765
+          Suites: stable
+          Components: main
+          Signed-By: /etc/apt/keyrings/tarmoilves-apt-test.gpg
+          EOF
+
+          sudo apt-get update -o Dir::Etc::sourcelist="-" -o Dir::Etc::sourceparts="/etc/apt/sources.list.d"
+          apt-cache policy boinc-mon
+          apt-cache show boinc-mon | head -n 20
+
+          sudo rm -f /etc/apt/sources.list.d/tarmoilves-test.sources /etc/apt/keyrings/tarmoilves-apt-test.gpg
+
+      - name: Push updated gh-pages branch
+        run: |
+          set -euo pipefail
+          cd pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "APT repository is already up to date."
+            exit 0
+          fi
+          git commit -m "Publish APT repository metadata ($(date -u +%Y-%m-%dT%H:%M:%SZ))"
+          git push -u origin gh-pages
