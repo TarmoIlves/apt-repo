@@ -1,0 +1,26 @@
+Package: boinc-mon
+Version: 1.5.5
+Architecture: all
+Maintainer: Tarmo Ilves <https://github.com/TarmoIlves/boinc_mon>
+Installed-Size: 760
+Depends: python3 (>= 3.9), python3-gi, python3-gi-cairo, gir1.2-gtk-4.0
+Recommends: openssh-client
+Suggests: boinc-client
+Filename: pool/main/boinc-mon/boinc-mon_1.5.5_all.deb
+Size: 111780
+MD5sum: 9f5a0abccf80cc3433a752928a83703c
+SHA1: 1de9ce0728c09c29f80bc73308196bc3e53a0b3a
+SHA256: 2cc14cfa4ed9f1e7cbaa7319139ed61ef4604cd9c46c5c4475e1486c3c370f7d
+Section: utils
+Priority: optional
+Homepage: https://github.com/TarmoIlves/boinc_mon
+Description: GTK 4 desktop and terminal monitor for local and remote BOINC clients
+ BOINC Monitor (boinc_mon) is a fast, zero-pip-dependency alternative to
+ BOINC Manager featuring both a native GTK 4 desktop UI (boinc-gtk) and
+ an interactive ANSI/mouse terminal UI (boinc-watch).
+ .
+ Supports local and multi-host remote BOINC control over direct GUI RPC
+ (port 31416), Fleet Overview, SSH hardware & GPU telemetry, Computing
+ Preferences, cc_config.xml, Proxy settings, Disk Usage, Project Notices,
+ Credit Statistics charts, and native System Tray notifications.
+

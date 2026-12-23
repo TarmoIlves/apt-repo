@@ -1,0 +1,59 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA256
+
+Architectures: all amd64 arm64
+Codename: stable
+Components: main
+Date: Wed, 23 Dec 2026 09:43:23 +0000
+Description: Official Debian/Ubuntu/Mint packages by Tarmo Ilves
+Label: TarmoIlves APT Repository
+Origin: TarmoIlves
+Suite: stable
+MD5Sum:
+ c5005bf841ff743589935a12dcb7d373              234 Release
+ 5f3cd18e023a708708a9aa5eeb5685b1             1140 main/binary-all/Packages
+ f757a0f38dd9793a1f664a1747cb5ba3              728 main/binary-all/Packages.gz
+ 5f3cd18e023a708708a9aa5eeb5685b1             1140 main/binary-amd64/Packages
+ f757a0f38dd9793a1f664a1747cb5ba3              728 main/binary-amd64/Packages.gz
+ 5f3cd18e023a708708a9aa5eeb5685b1             1140 main/binary-arm64/Packages
+ 11f657cd7eb741d744e467523b6a6b4e              728 main/binary-arm64/Packages.gz
+SHA1:
+ bff0ca29da1a5a963ff0cd5795fffba7e34e2aaf              234 Release
+ 00fcc45969d97fe9e5e325f16a51ba72a809d3ba             1140 main/binary-all/Packages
+ d2ce692dca2b0874119c2db183d9b62bedba208d              728 main/binary-all/Packages.gz
+ 00fcc45969d97fe9e5e325f16a51ba72a809d3ba             1140 main/binary-amd64/Packages
+ d2ce692dca2b0874119c2db183d9b62bedba208d              728 main/binary-amd64/Packages.gz
+ 00fcc45969d97fe9e5e325f16a51ba72a809d3ba             1140 main/binary-arm64/Packages
+ 649c49a1590c701288eed4fae9f7b7f114c8cb95              728 main/binary-arm64/Packages.gz
+SHA256:
+ 04f15fae9a0980cc142b63909e61f81ff14fd0cf416c2d07a922393a8bc3a60a              234 Release
+ 2d57b461ca3fa1c645fd8c68e59fba273b49e470ee5f646616e97b0f1ccdb634             1140 main/binary-all/Packages
+ 9566aa16435d54c57ce05389b115f437343f282ca45e9365b42ada65fe347a83              728 main/binary-all/Packages.gz
+ 2d57b461ca3fa1c645fd8c68e59fba273b49e470ee5f646616e97b0f1ccdb634             1140 main/binary-amd64/Packages
+ 9566aa16435d54c57ce05389b115f437343f282ca45e9365b42ada65fe347a83              728 main/binary-amd64/Packages.gz
+ 2d57b461ca3fa1c645fd8c68e59fba273b49e470ee5f646616e97b0f1ccdb634             1140 main/binary-arm64/Packages
+ 79d96e4bb550605d7c01bdfb581cba36ca2fcffb0c2b4159ab646b071418f88e              728 main/binary-arm64/Packages.gz
+SHA512:
+ ed689a8d6095aff6751ec9963d3e7c246008c039c3bfc2d7cb2e3104f04b291538804a97445e27c462354caf698de3458d12aa2b6765c94422d8a9bea28a9626              234 Release
+ bef9f1a8bd4c11953719dac04e51297f3cb5fbf1b6a9b75e8edc32c8dd332a45cd5dbf48d6124e572acf9c30687e38c721c6c380f5880d7e9cc36ebdca4565d4             1140 main/binary-all/Packages
+ 51fa5dbac61584f068e10a51eee7bdc72248e95992d006d0fe567fd74a4878a3e5098a29ec0ca1ce1d527f1623199eacd1be75184f37c2d84e65cdbb9b35354e              728 main/binary-all/Packages.gz
+ bef9f1a8bd4c11953719dac04e51297f3cb5fbf1b6a9b75e8edc32c8dd332a45cd5dbf48d6124e572acf9c30687e38c721c6c380f5880d7e9cc36ebdca4565d4             1140 main/binary-amd64/Packages
+ 51fa5dbac61584f068e10a51eee7bdc72248e95992d006d0fe567fd74a4878a3e5098a29ec0ca1ce1d527f1623199eacd1be75184f37c2d84e65cdbb9b35354e              728 main/binary-amd64/Packages.gz
+ bef9f1a8bd4c11953719dac04e51297f3cb5fbf1b6a9b75e8edc32c8dd332a45cd5dbf48d6124e572acf9c30687e38c721c6c380f5880d7e9cc36ebdca4565d4             1140 main/binary-arm64/Packages
+ 1ffd34a9c77171523b229c567b42ef4eba93a812ec37ac4d3c26cb046d7a917b93cac247229cf2f0b6085d88e60653c480da1ad391821615d6edef40e4fb5b1c              728 main/binary-arm64/Packages.gz
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCAAdFiEEW6GaEEimx+oXgFSGAoiU3IoWsFMFAmsrl7sACgkQAoiU3IoW
+sFNdWg//VZdD7mhc4cJaVBcvdxquk/Qs2LWysQK6b3Bp39tdCP9sENqntIaDA0qn
+3kpIlWVEXKS74I94Xa/dfufxvMbXVUajHk62+kaDKuyol6Mf+CRfkpSQcLS9Vx60
+AYDcykdRkQS9/386BqC0Ahog4ogyE7rasnAUBZS3DVyJKZ6HcVbp/BZGjLDFYeYS
++fD0WJnJGLB8mHt5m496MxG5y1wjMF0iuRQXgoIifTl3IIJPZs33bDHNpH9XsxA4
+cHKhLkKo/d92WTugzbuWp03uOn5DDHXI4k3XHgvQ/nVRZBhGlxFhENBY/1ncQHwv
+GKmBSkBmV/Q7nc2w6PY2jYVsHn+6mj4Em2FaMu/cmtlwaMdSveMEW+kTI2xeMLca
+hZ+uNOReyjybButR4Cn/PDIE66h4Fsj8uHiGyrT+fHQI+h1K9X5r1o0dCH8IM1WR
+TvzLI+ioDsJFq9RZeeeUah0Ld6nc0EJPqhq+iPxh6vcmA0qtldLLMl2pKE2cOVzh
+jL3NoUjMK8OeM+S62Q4B6NHSKJbYyuyF7kIxCmYfXY4WdS/7Fy6PHXyLoe7TJNF1
+W/6ahuvScASHiw+XKeYccxcmLm1eq9F5TLDNDMJf0EG5c7rflRk73oryeJpq+JcY
+L8gFtXKiBGZUBR8VqQU1Vo0Gs5+PJeFKC7k6fm8WO4Jfehxnpk0=
+=hibA
+-----END PGP SIGNATURE-----

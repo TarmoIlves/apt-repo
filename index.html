@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>TarmoIlves APT Repository</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; background: #001b33; color: #f0f4f8; line-height: 1.6; }
+    a { color: #00d7ff; }
+    pre { background: #001122; border: 1px solid #164e63; border-radius: 6px; padding: 14px; overflow-x: auto; }
+    code { font-family: ui-monospace, monospace; }
+  </style>
+</head>
+<body>
+  <h1>TarmoIlves APT Repository</h1>
+  <p>GPG-signed Debian / Ubuntu / Linux Mint APT repository for <strong>boinc-mon</strong> and related tools.</p>
+  <h2>Setup &amp; Install</h2>
+  <pre><code>sudo mkdir -p /etc/apt/keyrings
+curl -fsSL https://tarmoilves.github.io/apt-repo/public.gpg | sudo gpg --dearmor -o /etc/apt/keyrings/tarmoilves-apt.gpg
+sudo tee /etc/apt/sources.list.d/tarmoilves.sources &gt;/dev/null &lt;&lt;'EOF'
+Types: deb
+URIs: https://tarmoilves.github.io/apt-repo
+Suites: stable
+Components: main
+Signed-By: /etc/apt/keyrings/tarmoilves-apt.gpg
+EOF
+sudo apt update
+sudo apt install boinc-mon</code></pre>
+  <p>Source &amp; docs: <a href="https://github.com/TarmoIlves/apt-repo">github.com/TarmoIlves/apt-repo</a></p>
+</body>
+</html>
