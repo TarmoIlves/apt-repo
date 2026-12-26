@@ -1,16 +1,16 @@
 Package: boinc-mon
-Version: 1.6.0
+Version: 1.6.1
 Architecture: all
 Maintainer: Tarmo Ilves <https://github.com/TarmoIlves/boinc_mon>
-Installed-Size: 804
+Installed-Size: 824
 Depends: python3 (>= 3.9), python3-gi, python3-gi-cairo, gir1.2-gtk-4.0
 Recommends: openssh-client
 Suggests: boinc-client
-Filename: pool/main/boinc-mon/boinc-mon_1.6.0_all.deb
-Size: 120190
-MD5sum: bdba2756d7fe5e23e6b2355ad7e75bd9
-SHA1: cd24507b22175dab9085caf889aa55d6c6e388ba
-SHA256: 0ac3475c80ad9b551688a1816ae8f5bdb42692236647cfa11f63245c127f6e71
+Filename: pool/main/boinc-mon/boinc-mon_1.6.1_all.deb
+Size: 122944
+MD5sum: e7d2f07053a910e0b9003cb5ddd06733
+SHA1: 31045e73ff02869ec4e6105b19028459387b0775
+SHA256: 99f1401e59a0bceeb46bf1b31b10e3dcdacf48281f1c4391bb3f4f03a81b8c2b
 Section: utils
 Priority: optional
 Homepage: https://github.com/TarmoIlves/boinc_mon
