@@ -1,1 +1,2 @@
 TarmoIlves/boinc_mon
+TarmoIlves/gridcoin_mon

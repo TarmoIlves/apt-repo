@@ -8,9 +8,13 @@ on:
         required: false
         default: ""
       tag:
-        description: "Optional release tag (blank = latest release)"
+        description: "Optional release tag (blank = auto-detect latest)"
         required: false
         default: ""
+      channel:
+        description: "Target suite channel: all, stable, or dev (default: all)"
+        required: false
+        default: "all"
   repository_dispatch:
     types: [publish-deb]
   schedule:
@@ -46,50 +50,113 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y dpkg-dev apt-utils gnupg
 
-      - name: Download latest .deb packages from tracked GitHub Releases
+      - name: Download .deb packages for stable and dev suites
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           INPUT_REPO: ${{ inputs.source_repo || github.event.client_payload.source_repo || '' }}
           INPUT_TAG: ${{ inputs.tag || github.event.client_payload.tag || '' }}
+          INPUT_CHANNEL: ${{ inputs.channel || github.event.client_payload.channel || 'all' }}
         run: |
           set -euo pipefail
-          mkdir -p downloaded_debs pages/pool/main
+          mkdir -p pages/pool/main pages/pool/dev
 
-          sync_repo() {
+          find_latest_tag() {
+            local repo="$1"
+            local include_prerelease="$2"
+            gh api "repos/${repo}/releases?per_page=20" | python3 -c '
+          import json, sys
+          include_pre = sys.argv[1].strip().lower() == "true"
+          try:
+              releases = json.load(sys.stdin)
+          except Exception:
+              releases = []
+          if not isinstance(releases, list):
+              releases = []
+          candidates = []
+          for rel in releases:
+              if not isinstance(rel, dict) or rel.get("draft"):
+                  continue
+              if not include_pre and rel.get("prerelease"):
+                  continue
+              assets = rel.get("assets") or []
+              if not any(str(a.get("name", "")).endswith(".deb") for a in assets):
+                  continue
+              stamp = rel.get("published_at") or rel.get("created_at") or ""
+              candidates.append((stamp, rel.get("tag_name") or ""))
+          candidates.sort(key=lambda item: item[0], reverse=True)
+          if candidates and candidates[0][1]:
+              print(candidates[0][1])
+          ' "$include_prerelease"
+          }
+
+          stage_tag_to_pool() {
             local repo="$1"
             local tag="$2"
+            local pool_subdir="$3"
+            if [ -z "$tag" ]; then
+              echo "No matching .deb release found for ${repo} (pool/${pool_subdir}); skipping."
+              return 0
+            fi
             local tmpdir
             tmpdir="$(mktemp -d)"
-            echo "Syncing .deb assets from ${repo} (${tag:-latest})..."
-            if [ -n "$tag" ]; then
-              gh release download "$tag" --repo "$repo" --pattern '*.deb' --dir "$tmpdir" || true
-            else
-              gh release download --repo "$repo" --pattern '*.deb' --dir "$tmpdir" || true
-            fi
+            echo "Downloading .deb assets from ${repo} @ ${tag} -> pool/${pool_subdir}..."
+            gh release download "$tag" --repo "$repo" --pattern '*.deb' --dir "$tmpdir" || true
             shopt -s nullglob
             for deb in "$tmpdir"/*.deb; do
               pkg="$(dpkg-deb -f "$deb" Package)"
               if [ -n "$pkg" ]; then
-                mkdir -p "pages/pool/main/${pkg}"
-                rm -f "pages/pool/main/${pkg}"/*.deb
-                cp -f "$deb" "pages/pool/main/${pkg}/"
-                echo "Staged $(basename "$deb") -> pool/main/${pkg}/"
+                mkdir -p "pages/pool/${pool_subdir}/${pkg}"
+                rm -f "pages/pool/${pool_subdir}/${pkg}"/*.deb
+                cp -f "$deb" "pages/pool/${pool_subdir}/${pkg}/"
+                echo "Staged $(basename "$deb") -> pool/${pool_subdir}/${pkg}/"
               fi
             done
             rm -rf "$tmpdir"
           }
 
+          sync_repo() {
+            local repo="$1"
+            local explicit_tag="$2"
+            local channel="$3"
+
+            if [ "$channel" = "stable" ] || [ "$channel" = "all" ]; then
+              local stable_tag=""
+              if [ "$channel" = "stable" ] && [ -n "$explicit_tag" ]; then
+                stable_tag="$explicit_tag"
+              else
+                stable_tag="$(find_latest_tag "$repo" false)"
+              fi
+              stage_tag_to_pool "$repo" "$stable_tag" "main"
+            fi
+
+            if [ "$channel" = "dev" ] || [ "$channel" = "all" ] || [ "$channel" = "stable" ]; then
+              local dev_tag=""
+              if [ "$channel" = "dev" ] && [ -n "$explicit_tag" ]; then
+                dev_tag="$explicit_tag"
+              else
+                dev_tag="$(find_latest_tag "$repo" true)"
+              fi
+              stage_tag_to_pool "$repo" "$dev_tag" "dev"
+            fi
+          }
+
+          CHANNEL="${INPUT_CHANNEL:-all}"
+          case "$CHANNEL" in
+            stable|dev|all) ;;
+            *) echo "Unknown channel '$CHANNEL', defaulting to 'all'"; CHANNEL="all" ;;
+          esac
+
           if [ -n "$INPUT_REPO" ]; then
-            sync_repo "$INPUT_REPO" "$INPUT_TAG"
+            sync_repo "$INPUT_REPO" "$INPUT_TAG" "$CHANNEL"
           else
             while IFS= read -r line || [ -n "$line" ]; do
               repo="$(echo "$line" | sed 's/#.*//' | xargs)"
               [ -z "$repo" ] && continue
-              sync_repo "$repo" ""
+              sync_repo "$repo" "" "$CHANNEL"
             done < src/tracked_repos.txt
           fi
 
-      - name: Build and GPG-sign APT metadata
+      - name: Build and GPG-sign APT metadata (stable and dev suites)
         env:
           APT_GPG_PRIVATE_KEY: ${{ secrets.APT_GPG_PRIVATE_KEY }}
         run: |
@@ -105,24 +172,34 @@ jobs:
 
           cd pages
           rm -rf dists
-          for arch in all amd64 arm64; do
-            mkdir -p "dists/stable/main/binary-${arch}"
-            dpkg-scanpackages --multiversion pool/main > "dists/stable/main/binary-${arch}/Packages"
-            gzip -9c "dists/stable/main/binary-${arch}/Packages" > "dists/stable/main/binary-${arch}/Packages.gz"
-          done
 
-          apt-ftparchive \
-            -o APT::FTPArchive::Release::Origin="TarmoIlves" \
-            -o APT::FTPArchive::Release::Label="TarmoIlves APT Repository" \
-            -o APT::FTPArchive::Release::Suite="stable" \
-            -o APT::FTPArchive::Release::Codename="stable" \
-            -o APT::FTPArchive::Release::Architectures="all amd64 arm64" \
-            -o APT::FTPArchive::Release::Components="main" \
-            -o APT::FTPArchive::Release::Description="Official Debian/Ubuntu/Mint packages by Tarmo Ilves" \
-            release dists/stable > dists/stable/Release
+          build_suite() {
+            local suite="$1"
+            local pool_dir="$2"
+            local desc="$3"
+            mkdir -p "$pool_dir"
+            for arch in all amd64 arm64; do
+              mkdir -p "dists/${suite}/main/binary-${arch}"
+              dpkg-scanpackages --multiversion "$pool_dir" > "dists/${suite}/main/binary-${arch}/Packages"
+              gzip -9c "dists/${suite}/main/binary-${arch}/Packages" > "dists/${suite}/main/binary-${arch}/Packages.gz"
+            done
 
-          gpg --batch --yes --digest-algo SHA256 -u "$KEY_FPR" -abs -o dists/stable/Release.gpg dists/stable/Release
-          gpg --batch --yes --digest-algo SHA256 -u "$KEY_FPR" --clearsign -o dists/stable/InRelease dists/stable/Release
+            apt-ftparchive \
+              -o APT::FTPArchive::Release::Origin="TarmoIlves" \
+              -o APT::FTPArchive::Release::Label="TarmoIlves APT Repository" \
+              -o APT::FTPArchive::Release::Suite="${suite}" \
+              -o APT::FTPArchive::Release::Codename="${suite}" \
+              -o APT::FTPArchive::Release::Architectures="all amd64 arm64" \
+              -o APT::FTPArchive::Release::Components="main" \
+              -o APT::FTPArchive::Release::Description="${desc}" \
+              release "dists/${suite}" > "dists/${suite}/Release"
+
+            gpg --batch --yes --digest-algo SHA256 -u "$KEY_FPR" -abs -o "dists/${suite}/Release.gpg" "dists/${suite}/Release"
+            gpg --batch --yes --digest-algo SHA256 -u "$KEY_FPR" --clearsign -o "dists/${suite}/InRelease" "dists/${suite}/Release"
+          }
+
+          build_suite "stable" "pool/main" "Official stable Debian/Ubuntu/Mint packages by Tarmo Ilves"
+          build_suite "dev" "pool/dev" "Development and pre-release test packages by Tarmo Ilves"
 
           cat > index.html <<'HTML'
           <!doctype html>
@@ -131,7 +208,7 @@ jobs:
             <meta charset="utf-8">
             <title>TarmoIlves APT Repository</title>
             <style>
-              body { font-family: system-ui, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; background: #001b33; color: #f0f4f8; line-height: 1.6; }
+              body { font-family: system-ui, sans-serif; max-width: 780px; margin: 40px auto; padding: 0 20px; background: #001b33; color: #f0f4f8; line-height: 1.6; }
               a { color: #00d7ff; }
               pre { background: #001122; border: 1px solid #164e63; border-radius: 6px; padding: 14px; overflow-x: auto; }
               code { font-family: ui-monospace, monospace; }
@@ -139,8 +216,8 @@ jobs:
           </head>
           <body>
             <h1>TarmoIlves APT Repository</h1>
-            <p>GPG-signed Debian / Ubuntu / Linux Mint APT repository for <strong>boinc-mon</strong> and related tools.</p>
-            <h2>Setup &amp; Install</h2>
+            <p>GPG-signed Debian / Ubuntu / Linux Mint APT repository for <strong>boinc-mon</strong> and <strong>gridcoin-mon</strong>.</p>
+            <h2>Stable Channel (Recommended)</h2>
             <pre><code>sudo mkdir -p /etc/apt/keyrings
           curl -fsSL https://tarmoilves.github.io/apt-repo/public.gpg | sudo gpg --dearmor -o /etc/apt/keyrings/tarmoilves-apt.gpg
           sudo tee /etc/apt/sources.list.d/tarmoilves.sources &gt;/dev/null &lt;&lt;'EOF'
@@ -152,6 +229,17 @@ jobs:
           EOF
           sudo apt update
           sudo apt install boinc-mon</code></pre>
+            <h2>Dev / Pre-release Testing Channel</h2>
+            <p>To receive <code>dev</code> pre-release test builds (for both <code>boinc-mon</code> and <code>gridcoin-mon</code>), set <code>Suites: dev</code>:</p>
+            <pre><code>sudo tee /etc/apt/sources.list.d/tarmoilves.sources &gt;/dev/null &lt;&lt;'EOF'
+          Types: deb
+          URIs: https://tarmoilves.github.io/apt-repo
+          Suites: dev
+          Components: main
+          Signed-By: /etc/apt/keyrings/tarmoilves-apt.gpg
+          EOF
+          sudo apt update
+          sudo apt install boinc-mon gridcoin-mon</code></pre>
             <p>Source &amp; docs: <a href="https://github.com/TarmoIlves/apt-repo">github.com/TarmoIlves/apt-repo</a></p>
           </body>
           </html>
@@ -159,30 +247,33 @@ jobs:
 
           rm -rf "$GNUPGHOME"
 
-      - name: End-to-end APT signature & metadata verification
+      - name: End-to-end APT signature & metadata verification (stable & dev)
         run: |
           set -euo pipefail
           python3 -m http.server 8765 --bind 127.0.0.1 --directory pages >/tmp/apt_http.log 2>&1 &
           SRV_PID=$!
-          trap "kill $SRV_PID 2>/dev/null || true" EXIT
+          trap "kill $SRV_PID 2>/dev/null || true; sudo rm -f /etc/apt/sources.list.d/tarmoilves-test.sources /etc/apt/keyrings/tarmoilves-apt-test.gpg" EXIT
           sleep 1
 
           sudo mkdir -p /etc/apt/keyrings
           gpg --dearmor -o /tmp/tarmoilves-test.gpg < pages/public.gpg
           sudo cp /tmp/tarmoilves-test.gpg /etc/apt/keyrings/tarmoilves-apt-test.gpg
-          sudo tee /etc/apt/sources.list.d/tarmoilves-test.sources >/dev/null <<'EOF'
+
+          for suite in stable dev; do
+            echo "=== Verifying APT suite: ${suite} ==="
+            sudo tee /etc/apt/sources.list.d/tarmoilves-test.sources >/dev/null <<EOF
           Types: deb
           URIs: http://127.0.0.1:8765
-          Suites: stable
+          Suites: ${suite}
           Components: main
           Signed-By: /etc/apt/keyrings/tarmoilves-apt-test.gpg
           EOF
-
-          sudo apt-get update -o Dir::Etc::sourcelist="-" -o Dir::Etc::sourceparts="/etc/apt/sources.list.d"
-          apt-cache policy boinc-mon
-          apt-cache show boinc-mon | head -n 20
-
-          sudo rm -f /etc/apt/sources.list.d/tarmoilves-test.sources /etc/apt/keyrings/tarmoilves-apt-test.gpg
+            sudo apt-get update -o Dir::Etc::sourcelist="-" -o Dir::Etc::sourceparts="/etc/apt/sources.list.d"
+            apt-cache policy boinc-mon
+            if [ "$suite" = "dev" ]; then
+              apt-cache policy gridcoin-mon
+            fi
+          done
 
       - name: Push updated gh-pages branch
         run: |
