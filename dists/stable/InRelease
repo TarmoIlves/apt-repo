@@ -4,56 +4,56 @@ Hash: SHA256
 Architectures: all amd64 arm64
 Codename: stable
 Components: main
-Date: Wed, 30 Dec 2026 01:26:03 +0000
+Date: Wed, 30 Dec 2026 06:44:32 +0000
 Description: Official stable Debian/Ubuntu/Mint packages by Tarmo Ilves
 Label: TarmoIlves APT Repository
 Origin: TarmoIlves
 Suite: stable
 MD5Sum:
- b3e6b8691480018bb47ee7d1a1e96887              241 Release
- 54700eb8799973cb1ed65ed3edf29156             1141 main/binary-all/Packages
- 9b5bf66486b056748b0e69d2248654d3              732 main/binary-all/Packages.gz
- 54700eb8799973cb1ed65ed3edf29156             1141 main/binary-amd64/Packages
- 9b5bf66486b056748b0e69d2248654d3              732 main/binary-amd64/Packages.gz
- 54700eb8799973cb1ed65ed3edf29156             1141 main/binary-arm64/Packages
- 1b45742d0f6b827b400402a9d4fd092b              732 main/binary-arm64/Packages.gz
+ 19205b9e4940d79d7bf37757bad519c2              241 Release
+ edbccc7a1d01654278392fae37b2e24e             1141 main/binary-all/Packages
+ 1ab880af0a437e2378db42b56f6af0b6              731 main/binary-all/Packages.gz
+ edbccc7a1d01654278392fae37b2e24e             1141 main/binary-amd64/Packages
+ 1ab880af0a437e2378db42b56f6af0b6              731 main/binary-amd64/Packages.gz
+ edbccc7a1d01654278392fae37b2e24e             1141 main/binary-arm64/Packages
+ 1ab880af0a437e2378db42b56f6af0b6              731 main/binary-arm64/Packages.gz
 SHA1:
- c9132a903db08ddec9bc6fee4f513e7238741004              241 Release
- 812ae9ce2ccd0091c44110d233aad785fa2b5a9a             1141 main/binary-all/Packages
- 975cb6f3fb9eccb11ab597309ccbcf5ef9ddf7fd              732 main/binary-all/Packages.gz
- 812ae9ce2ccd0091c44110d233aad785fa2b5a9a             1141 main/binary-amd64/Packages
- 975cb6f3fb9eccb11ab597309ccbcf5ef9ddf7fd              732 main/binary-amd64/Packages.gz
- 812ae9ce2ccd0091c44110d233aad785fa2b5a9a             1141 main/binary-arm64/Packages
- 4fbb3e2e1f06fd3e54f7e3016984651322c2ad78              732 main/binary-arm64/Packages.gz
+ 87fad505df97b8179634637994f6e37104a7b178              241 Release
+ 0bf8d0fed247335543efe884da27e201bf74c108             1141 main/binary-all/Packages
+ 87a3d9f21e840b508ae0c9097bcb4e6846cc2b2e              731 main/binary-all/Packages.gz
+ 0bf8d0fed247335543efe884da27e201bf74c108             1141 main/binary-amd64/Packages
+ 87a3d9f21e840b508ae0c9097bcb4e6846cc2b2e              731 main/binary-amd64/Packages.gz
+ 0bf8d0fed247335543efe884da27e201bf74c108             1141 main/binary-arm64/Packages
+ 87a3d9f21e840b508ae0c9097bcb4e6846cc2b2e              731 main/binary-arm64/Packages.gz
 SHA256:
- d6e9a76f998c0831f21dad2b92473d38c3b088020777f13fcc86e6f78f153dfd              241 Release
- 7be046a10d26e82e3cdc84e86275d2abf9844ee0a8eda60d7ce5129bf0ce0c5f             1141 main/binary-all/Packages
- 6faa5cbaea697f2fa627a3022977c06cc14a0c4bc7a3e6042c72202712ff6ba7              732 main/binary-all/Packages.gz
- 7be046a10d26e82e3cdc84e86275d2abf9844ee0a8eda60d7ce5129bf0ce0c5f             1141 main/binary-amd64/Packages
- 6faa5cbaea697f2fa627a3022977c06cc14a0c4bc7a3e6042c72202712ff6ba7              732 main/binary-amd64/Packages.gz
- 7be046a10d26e82e3cdc84e86275d2abf9844ee0a8eda60d7ce5129bf0ce0c5f             1141 main/binary-arm64/Packages
- 91644f9ed9fab2282db829e84d2be5abddbb1acb15c67fe6be27c0bfa2d0a6a0              732 main/binary-arm64/Packages.gz
+ 9f02833f1b6c58553e50237c0de6ad98cdf187c18e27e96e2bf3626938c7f8df              241 Release
+ 1240368792a4b3bea0320ce96d477ecd0e23fdd5fc99d1e85353a61a93418957             1141 main/binary-all/Packages
+ d0405101b19db03c4bbc7676e7356d412103b5bc9f22f7e704048f8e5b85f470              731 main/binary-all/Packages.gz
+ 1240368792a4b3bea0320ce96d477ecd0e23fdd5fc99d1e85353a61a93418957             1141 main/binary-amd64/Packages
+ d0405101b19db03c4bbc7676e7356d412103b5bc9f22f7e704048f8e5b85f470              731 main/binary-amd64/Packages.gz
+ 1240368792a4b3bea0320ce96d477ecd0e23fdd5fc99d1e85353a61a93418957             1141 main/binary-arm64/Packages
+ d0405101b19db03c4bbc7676e7356d412103b5bc9f22f7e704048f8e5b85f470              731 main/binary-arm64/Packages.gz
 SHA512:
- e3fe5be375f1e813ee3953b34c950381748773f73302c9b8f2b466ddfb07032c640205194188a10aed12d5dd4f59a04e9e86569e4e8c8426a17cf63aca81ff46              241 Release
- cb8276f2852d4437287e0337fe92b46aec83269f20c3f977318aeb06ddeaf4aef63bff68cd7c4dfbea7d396dfffb72820512790d7b8db04363a7377328e2f3ea             1141 main/binary-all/Packages
- 52ba5835b63e15a45cfa948134e8017d7dc583a2a26d1d091555344d326b23e52463d31799f6b1ca2aeda72abe1c6340510d4552b39a5c100593cee9cd1e4593              732 main/binary-all/Packages.gz
- cb8276f2852d4437287e0337fe92b46aec83269f20c3f977318aeb06ddeaf4aef63bff68cd7c4dfbea7d396dfffb72820512790d7b8db04363a7377328e2f3ea             1141 main/binary-amd64/Packages
- 52ba5835b63e15a45cfa948134e8017d7dc583a2a26d1d091555344d326b23e52463d31799f6b1ca2aeda72abe1c6340510d4552b39a5c100593cee9cd1e4593              732 main/binary-amd64/Packages.gz
- cb8276f2852d4437287e0337fe92b46aec83269f20c3f977318aeb06ddeaf4aef63bff68cd7c4dfbea7d396dfffb72820512790d7b8db04363a7377328e2f3ea             1141 main/binary-arm64/Packages
- 9fdde4b6d5b5faf0249d7a24a0edfbd22c84ce87db1061acd431222d6f2d66cfb8ab65bd7afbbcb69a849515028161e41f36f084a895d9e61e0df9143b893eda              732 main/binary-arm64/Packages.gz
+ da470aaa0cf0d0ead759f4be48fd8f07babed5c5e28a8dbeec46a8b867937dc8b373862b1d0d553c1ec8869aad4f0deb84bef3477b8496077e3d8a42e13fa4e0              241 Release
+ 2cbf21436a72c7bf3122cdd9ed5439990d6972dd39d6168c04c494fbefc3d98ff32da30805f2395ee39fe073f2a1e93bd2f09c7d7766f3426912e80e55b30044             1141 main/binary-all/Packages
+ 6fa505b783dc31cc115cd8440c8e77934364a85cd7c84e74f5b5d3261acfea6ca80702b902ab5446aa24f6beb5babafe4f4ed4ce0f2a91c19960538cefbacd64              731 main/binary-all/Packages.gz
+ 2cbf21436a72c7bf3122cdd9ed5439990d6972dd39d6168c04c494fbefc3d98ff32da30805f2395ee39fe073f2a1e93bd2f09c7d7766f3426912e80e55b30044             1141 main/binary-amd64/Packages
+ 6fa505b783dc31cc115cd8440c8e77934364a85cd7c84e74f5b5d3261acfea6ca80702b902ab5446aa24f6beb5babafe4f4ed4ce0f2a91c19960538cefbacd64              731 main/binary-amd64/Packages.gz
+ 2cbf21436a72c7bf3122cdd9ed5439990d6972dd39d6168c04c494fbefc3d98ff32da30805f2395ee39fe073f2a1e93bd2f09c7d7766f3426912e80e55b30044             1141 main/binary-arm64/Packages
+ 6fa505b783dc31cc115cd8440c8e77934364a85cd7c84e74f5b5d3261acfea6ca80702b902ab5446aa24f6beb5babafe4f4ed4ce0f2a91c19960538cefbacd64              731 main/binary-arm64/Packages.gz
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAEBCAAdFiEEW6GaEEimx+oXgFSGAoiU3IoWsFMFAms0XasACgkQAoiU3IoW
-sFPU0A//VFYr8XcV9/npBxdQLSuYRBl0wiesnmWuQHWiv0L/nfDRUYKdYcUbdcF8
-zTTfemmFl5G2C6JDTaijgdlUP7SFm0IvwVEbj3oMAGHXQn+PGlAGE668L/DfM2X2
-gBZ6buiHdZFvUXjKMUYGhjCMjRoO4Pmyr1+zM/+iTdp+MiRIFvWV656LbNrUcLfV
-zP0//hhFDDSuCY9fGoe4ZB+ciftCwKMcjADAF3RB8qfZWdEL8YYBJXl341Nrca9B
-xxKIGgZNxWYjoGfklWkqRUZlvZl17CwYz7ZGT1IDDRyNfWR9yQHwhjK2u46XZ5e3
-KiaZsBsgAginE/wiNhBYgymcQqF7daHxq1/AKtE5uzB9lvvT/NfXtlBH6EiyOTJU
-/scVeK5LxNzEIIw+38mVMo5ZfC3SEB48Qab2mkCabBX2KaJQ7X2W7ls/d6dSS0Nd
-oL4Ot1bp1FA0fbL0H2z1kRJG4NASqfPxg0uvb2xHRdb8rhGWZIaEgDGWapeBL9+n
-mXyAKYvzMnEdq0HCo3i77DCmV1Y/Sc90Z4SI5ECZJCrtx4HIm4naALouSqyFMIlK
-GKo71rc4mdUxOUJQE2QPqzPseYDTDIcUiqPjAsjMVFUEyUfdx5IW9ALnXuVxuOxr
-l/lfPV1fYzJ3UzCmewdGTd5sAeEkHhBRdcCx8tdeVG0a8L8uFGo=
-=qBWP
+iQIzBAEBCAAdFiEEW6GaEEimx+oXgFSGAoiU3IoWsFMFAms0qFAACgkQAoiU3IoW
+sFPJmRAAiUhNX0KnEIHQhzu3742eV01zWuaeIJi3SIX9KeKVlb0IOWUgAxfhbcXH
+wgUmqe5GHxkQRybtbEiDLrrV7HGN3UmNdbeaZj3Asij8ZAztGNJDEx8cStVdOb2Y
+zYffgA3hNUtYjdZKRMKooEC7nWw9P3J2nCVTHal3j4W7P++WcU/Iw8zOLGgof4Nz
+jEBk0p/DJxKrMNhkY2j9eiTxyf8PS4oziiE89SF/MpSYISzO9OHI9mja91axAI5C
+nVtCMWBV2/vH5sLKodxl843Bf8F6077KD/ZVGCEFtndfMVN0rKVtu3M2vvDPWzs/
+L5YVNeuGnMa2sO/769M7SR9YGoRlIYBxZ0ar/AE63S+7vmACOYGINcGtcZkA5cc4
+7EIhyq+9EQ88YYlgeehDYvOvAEFyfeN0QPZ/vTdi9mUkaZy9UXFy0JWdr2HsShvz
+Rt/kDgGt5qce82Z4eoVSsTJBU5Tnm7gOztEvn884lGx1/qbUAiUA0qxOEgebeeeK
+NHw3wYdy05c9Zl+nqk+EPbXZPRsAn5mMLNDXvuvA3JT40Q9ToYZJjPHuGEAGTljg
+oOyCa3/G30bZXvFFO2GuaDPwdrRNuuDkxwPuZtzH53MPqZ1pxKt2I/ZrlxGKE6DB
+xG97gGNkxLQHQUpaWqBk+R9C/BNVt8DiC5uW8hUfmZQo6DsWCh8=
+=FxcQ
 -----END PGP SIGNATURE-----
