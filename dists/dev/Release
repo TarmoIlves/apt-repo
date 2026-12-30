@@ -1,40 +1,40 @@
 Architectures: all amd64 arm64
 Codename: dev
 Components: main
-Date: Wed, 30 Dec 2026 08:02:03 +0000
+Date: Wed, 30 Dec 2026 11:07:22 +0000
 Description: Development and pre-release test packages by Tarmo Ilves
 Label: TarmoIlves APT Repository
 Origin: TarmoIlves
 Suite: dev
 MD5Sum:
- 43ef59d4f81a6e3ae25d267e9193df39              233 Release
- 1a6cc47a8c2eaf5adc9e92a9a523e9d7             2444 main/binary-all/Packages
- c37bef43315b8450aead1f5a2c044920             1177 main/binary-all/Packages.gz
- 1a6cc47a8c2eaf5adc9e92a9a523e9d7             2444 main/binary-amd64/Packages
- c37bef43315b8450aead1f5a2c044920             1177 main/binary-amd64/Packages.gz
- 1a6cc47a8c2eaf5adc9e92a9a523e9d7             2444 main/binary-arm64/Packages
- c37bef43315b8450aead1f5a2c044920             1177 main/binary-arm64/Packages.gz
+ 0f660a673641ae841d2af60b38795e08              233 Release
+ 1bcaa904b8a120e16ece65d84b0bc1fb             2444 main/binary-all/Packages
+ 517113effe3a7aaef33625ed1c45dcfd             1175 main/binary-all/Packages.gz
+ 1bcaa904b8a120e16ece65d84b0bc1fb             2444 main/binary-amd64/Packages
+ 517113effe3a7aaef33625ed1c45dcfd             1175 main/binary-amd64/Packages.gz
+ 1bcaa904b8a120e16ece65d84b0bc1fb             2444 main/binary-arm64/Packages
+ 517113effe3a7aaef33625ed1c45dcfd             1175 main/binary-arm64/Packages.gz
 SHA1:
- cd95e08cf66ef77e0b5a0a0dbc877461c3f466d5              233 Release
- a9ec4686608fe686cf9ff2b2210cffdd783d1dab             2444 main/binary-all/Packages
- 07a01055f7fb615ea4ffda4a9c17f9a3b5558123             1177 main/binary-all/Packages.gz
- a9ec4686608fe686cf9ff2b2210cffdd783d1dab             2444 main/binary-amd64/Packages
- 07a01055f7fb615ea4ffda4a9c17f9a3b5558123             1177 main/binary-amd64/Packages.gz
- a9ec4686608fe686cf9ff2b2210cffdd783d1dab             2444 main/binary-arm64/Packages
- 07a01055f7fb615ea4ffda4a9c17f9a3b5558123             1177 main/binary-arm64/Packages.gz
+ 0d8b17ffb528006f608d9bc8eddb992168d47df3              233 Release
+ fb09843520d7ba0da007cdd7b768cc411aece239             2444 main/binary-all/Packages
+ 1e81604ea8602fbcff8c3b8310fd24be0c5a681b             1175 main/binary-all/Packages.gz
+ fb09843520d7ba0da007cdd7b768cc411aece239             2444 main/binary-amd64/Packages
+ 1e81604ea8602fbcff8c3b8310fd24be0c5a681b             1175 main/binary-amd64/Packages.gz
+ fb09843520d7ba0da007cdd7b768cc411aece239             2444 main/binary-arm64/Packages
+ 1e81604ea8602fbcff8c3b8310fd24be0c5a681b             1175 main/binary-arm64/Packages.gz
 SHA256:
- 4b9c108f560558e283494cceb95bfd55326f80d6059f728b9da352339d73dab0              233 Release
- bcb62444b199de7f64780982e26beda6502c92f37f23f388cb942482f205e0a4             2444 main/binary-all/Packages
- 3f52e2b12586071212c9ea32460cac728e0079957cbdf18a60f8806cfecbac78             1177 main/binary-all/Packages.gz
- bcb62444b199de7f64780982e26beda6502c92f37f23f388cb942482f205e0a4             2444 main/binary-amd64/Packages
- 3f52e2b12586071212c9ea32460cac728e0079957cbdf18a60f8806cfecbac78             1177 main/binary-amd64/Packages.gz
- bcb62444b199de7f64780982e26beda6502c92f37f23f388cb942482f205e0a4             2444 main/binary-arm64/Packages
- 3f52e2b12586071212c9ea32460cac728e0079957cbdf18a60f8806cfecbac78             1177 main/binary-arm64/Packages.gz
+ f9d88d8e1bf96f2d38360aab80149fc092803536afe143f243d9c9dfe7f0563b              233 Release
+ 9e45ec0d7bf06759c2b53fec7b8554517d283f4f77cdf7358c5ac36327630a3f             2444 main/binary-all/Packages
+ 888aa9cc30d58602a2bde57568146c8f3d56cbdcf9d35e2196d3e12b7f035779             1175 main/binary-all/Packages.gz
+ 9e45ec0d7bf06759c2b53fec7b8554517d283f4f77cdf7358c5ac36327630a3f             2444 main/binary-amd64/Packages
+ 888aa9cc30d58602a2bde57568146c8f3d56cbdcf9d35e2196d3e12b7f035779             1175 main/binary-amd64/Packages.gz
+ 9e45ec0d7bf06759c2b53fec7b8554517d283f4f77cdf7358c5ac36327630a3f             2444 main/binary-arm64/Packages
+ 888aa9cc30d58602a2bde57568146c8f3d56cbdcf9d35e2196d3e12b7f035779             1175 main/binary-arm64/Packages.gz
 SHA512:
- 037de90e4c3ef1ba5c1321e3a82b8a60ca77f7a8161cb396077321f9e2299829ac15934d6d35ce8d88d83be37ffd85936deed96f5a53eb9be7cfacc28502f692              233 Release
- dffd9d9863ec6924f99598d456d15fd7aaa33913bd807ba3ae3cd080b24ee2f685bdf0bc9b9ebb6778f6335bc1691717faeb671a6fad4681e34db87912ca55bb             2444 main/binary-all/Packages
- d428317378c3d6e44cc281698a51248eb7c88a4a20e66d6e5ac4fc34ec335a2642873d508d5150cd94f4ae9ced988419e4a40ef0e9905cf04a95615a77fb4268             1177 main/binary-all/Packages.gz
- dffd9d9863ec6924f99598d456d15fd7aaa33913bd807ba3ae3cd080b24ee2f685bdf0bc9b9ebb6778f6335bc1691717faeb671a6fad4681e34db87912ca55bb             2444 main/binary-amd64/Packages
- d428317378c3d6e44cc281698a51248eb7c88a4a20e66d6e5ac4fc34ec335a2642873d508d5150cd94f4ae9ced988419e4a40ef0e9905cf04a95615a77fb4268             1177 main/binary-amd64/Packages.gz
- dffd9d9863ec6924f99598d456d15fd7aaa33913bd807ba3ae3cd080b24ee2f685bdf0bc9b9ebb6778f6335bc1691717faeb671a6fad4681e34db87912ca55bb             2444 main/binary-arm64/Packages
- d428317378c3d6e44cc281698a51248eb7c88a4a20e66d6e5ac4fc34ec335a2642873d508d5150cd94f4ae9ced988419e4a40ef0e9905cf04a95615a77fb4268             1177 main/binary-arm64/Packages.gz
+ b592404fbb443af847ff7fcd9e4a8dacc95e2157bd9ad401b3b7bde032b0cbbf319eabafdfa5e66af8a3cd2b7d1a44d43967fcebd5f9b27d6a0dbd65d551f48c              233 Release
+ 5f2ada33107d63f8c9517806776611e2175513a7fadde3c86fe5a2be9151adb9b8770d3932f61a714a3003dd72dd6a3b9a22cc30cc206c0efc0a04008a44328d             2444 main/binary-all/Packages
+ 0e81ea99f65f4da2776db133f37a84cbfd6533b71028313c538461541ce45010ff8051a5cc7e9980cde1c7be4cc671869f7b3897392a029e06d858f785c8cc28             1175 main/binary-all/Packages.gz
+ 5f2ada33107d63f8c9517806776611e2175513a7fadde3c86fe5a2be9151adb9b8770d3932f61a714a3003dd72dd6a3b9a22cc30cc206c0efc0a04008a44328d             2444 main/binary-amd64/Packages
+ 0e81ea99f65f4da2776db133f37a84cbfd6533b71028313c538461541ce45010ff8051a5cc7e9980cde1c7be4cc671869f7b3897392a029e06d858f785c8cc28             1175 main/binary-amd64/Packages.gz
+ 5f2ada33107d63f8c9517806776611e2175513a7fadde3c86fe5a2be9151adb9b8770d3932f61a714a3003dd72dd6a3b9a22cc30cc206c0efc0a04008a44328d             2444 main/binary-arm64/Packages
+ 0e81ea99f65f4da2776db133f37a84cbfd6533b71028313c538461541ce45010ff8051a5cc7e9980cde1c7be4cc671869f7b3897392a029e06d858f785c8cc28             1175 main/binary-arm64/Packages.gz
