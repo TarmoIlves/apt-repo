@@ -25,18 +25,18 @@ Description: GTK 4 desktop and terminal monitor for local and remote BOINC clien
  Credit Statistics charts, and native System Tray notifications.
 
 Package: gridcoin-mon
-Version: 0.9.4
+Version: 1.0.0
 Architecture: all
 Maintainer: Tarmo Ilves <https://github.com/TarmoIlves/gridcoin_mon>
 Installed-Size: 1572
 Depends: python3 (>= 3.9), python3-gi, python3-gi-cairo, gir1.2-gtk-4.0
 Recommends: openssh-client
 Suggests: gridcoinresearchd
-Filename: pool/dev/gridcoin-mon/gridcoin-mon_0.9.4_all.deb
-Size: 284650
-MD5sum: fe114c78cd04e028ca7760bc5f762828
-SHA1: 4349c291551bf6760f6e0dada26bb0d31c2d5dd5
-SHA256: 5c9e31017bef2eee571b5ed02c27fbd9bb2b19f2f5ff70a93902455efc9aac98
+Filename: pool/dev/gridcoin-mon/gridcoin-mon_1.0.0_all.deb
+Size: 284862
+MD5sum: 7cf49c768dd62bc9f8a0b0cfc2740c42
+SHA1: a9f310b363419420553158c697df704ff430686c
+SHA256: 7ed807fdc80740acced3e47ad672513eacf7a70db5beee36c630da79c675aeed
 Section: utils
 Priority: optional
 Homepage: https://github.com/TarmoIlves/gridcoin_mon
