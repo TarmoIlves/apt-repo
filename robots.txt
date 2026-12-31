@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tarmoilves.github.io/apt-repo/sitemap.xml
