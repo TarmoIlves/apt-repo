@@ -206,17 +206,26 @@ jobs:
           <html lang="en">
           <head>
             <meta charset="utf-8">
-            <title>TarmoIlves APT Repository</title>
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <meta name="description" content="Official GPG-signed Debian, Ubuntu, and Linux Mint APT repository for BOINC Monitor (boinc-mon) and Gridcoin Monitor (gridcoin-mon) by Tarmo Ilves.">
+            <meta name="google-site-verification" content="i3-esF_9ItNCflfP1B_XZdspWrFORrQ38vxaJl4rQnc">
+            <title>TarmoIlves APT Repository — boinc-mon &amp; gridcoin-mon</title>
             <style>
               body { font-family: system-ui, sans-serif; max-width: 780px; margin: 40px auto; padding: 0 20px; background: #001b33; color: #f0f4f8; line-height: 1.6; }
               a { color: #00d7ff; }
               pre { background: #001122; border: 1px solid #164e63; border-radius: 6px; padding: 14px; overflow-x: auto; }
               code { font-family: ui-monospace, monospace; }
+              ul { padding-left: 20px; }
             </style>
           </head>
           <body>
             <h1>TarmoIlves APT Repository</h1>
             <p>GPG-signed Debian / Ubuntu / Linux Mint APT repository for <strong>boinc-mon</strong> and <strong>gridcoin-mon</strong>.</p>
+            <h2>Projects</h2>
+            <ul>
+              <li><a href="https://github.com/TarmoIlves/boinc_mon">BOINC Monitor (boinc_mon)</a> — GTK 4 desktop &amp; Terminal TUI monitor and controller for local and remote BOINC clients.</li>
+              <li><a href="https://github.com/TarmoIlves/gridcoin_mon">Gridcoin Monitor (gridcoin_mon)</a> — GTK 4 desktop &amp; Terminal TUI monitor, controller, and on-chain explorer for local and remote <code>gridcoinresearchd</code> daemons.</li>
+            </ul>
             <h2>Stable Channel (Recommended)</h2>
             <pre><code>sudo mkdir -p /etc/apt/keyrings
           curl -fsSL https://tarmoilves.github.io/apt-repo/public.gpg | sudo gpg --dearmor -o /etc/apt/keyrings/tarmoilves-apt.gpg
@@ -228,7 +237,7 @@ jobs:
           Signed-By: /etc/apt/keyrings/tarmoilves-apt.gpg
           EOF
           sudo apt update
-          sudo apt install boinc-mon</code></pre>
+          sudo apt install boinc-mon gridcoin-mon</code></pre>
             <h2>Dev / Pre-release Testing Channel</h2>
             <p>To receive <code>dev</code> pre-release test builds (for both <code>boinc-mon</code> and <code>gridcoin-mon</code>), set <code>Suites: dev</code>:</p>
             <pre><code>sudo tee /etc/apt/sources.list.d/tarmoilves.sources &gt;/dev/null &lt;&lt;'EOF'
@@ -240,10 +249,25 @@ jobs:
           EOF
           sudo apt update
           sudo apt install boinc-mon gridcoin-mon</code></pre>
-            <p>Source &amp; docs: <a href="https://github.com/TarmoIlves/apt-repo">github.com/TarmoIlves/apt-repo</a></p>
+            <p>Repository source &amp; docs: <a href="https://github.com/TarmoIlves/apt-repo">github.com/TarmoIlves/apt-repo</a></p>
           </body>
           </html>
           HTML
+
+          cat > robots.txt <<'ROBOTS'
+          User-agent: *
+          Allow: /
+          Sitemap: https://tarmoilves.github.io/apt-repo/sitemap.xml
+          ROBOTS
+
+          cat > sitemap.xml <<'SITEMAP'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+            <url>
+              <loc>https://tarmoilves.github.io/apt-repo/</loc>
+            </url>
+          </urlset>
+          SITEMAP
 
           rm -rf "$GNUPGHOME"
 
@@ -270,9 +294,7 @@ jobs:
           EOF
             sudo apt-get update -o Dir::Etc::sourcelist="-" -o Dir::Etc::sourceparts="/etc/apt/sources.list.d"
             apt-cache policy boinc-mon
-            if [ "$suite" = "dev" ]; then
-              apt-cache policy gridcoin-mon
-            fi
+            apt-cache policy gridcoin-mon
           done
 
       - name: Push updated gh-pages branch
