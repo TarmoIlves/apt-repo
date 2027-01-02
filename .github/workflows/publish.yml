@@ -178,7 +178,7 @@ jobs:
             local pool_dir="$2"
             local desc="$3"
             mkdir -p "$pool_dir"
-            for arch in all amd64 arm64; do
+            for arch in all amd64 arm64 i386 armhf; do
               mkdir -p "dists/${suite}/main/binary-${arch}"
               dpkg-scanpackages --multiversion "$pool_dir" > "dists/${suite}/main/binary-${arch}/Packages"
               gzip -9c "dists/${suite}/main/binary-${arch}/Packages" > "dists/${suite}/main/binary-${arch}/Packages.gz"
@@ -189,7 +189,7 @@ jobs:
               -o APT::FTPArchive::Release::Label="TarmoIlves APT Repository" \
               -o APT::FTPArchive::Release::Suite="${suite}" \
               -o APT::FTPArchive::Release::Codename="${suite}" \
-              -o APT::FTPArchive::Release::Architectures="all amd64 arm64" \
+              -o APT::FTPArchive::Release::Architectures="all amd64 arm64 i386 armhf" \
               -o APT::FTPArchive::Release::Components="main" \
               -o APT::FTPArchive::Release::Description="${desc}" \
               release "dists/${suite}" > "dists/${suite}/Release"
